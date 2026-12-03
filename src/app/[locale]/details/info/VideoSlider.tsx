@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef, useState, useEffect } from "react";
@@ -16,13 +17,13 @@ export default function VideoSlider() {
   const [isMounted, setIsMounted] = useState(false);
 
   const locale = useLocale();
-  const isRTL = locale === "ar"; // Extend if needed
+  const isRTL = locale === "ar";
 
   const videoUrls = [
-    "https://res.cloudinary.com/dnevlp0j4/video/upload/v1781086352/Etala_Final_Video_10-6_pg9wcj.mp4",
-    "https://res.cloudinary.com/dnevlp0j4/video/upload/v1783429274/ETALA_Story1_dgxjrf.mp4",
-    "https://res.cloudinary.com/dnevlp0j4/video/upload/v1784468034/Story_3_lrnkhy.mp4",
-    "https://res.cloudinary.com/dnevlp0j4/video/upload/v1785673937/Story_4_52_wefd1j.mp4",
+    "https://videos.celltekstudios.com/Etala1.mp4",
+    "https://videos.celltekstudios.com/EtalaWalkthrough.mp4",
+    "https://videos.celltekstudios.com/Story%203.mp4",
+    "https://videos.celltekstudios.com/Story%204%265.mp4",
   ];
 
   useEffect(() => {
@@ -30,7 +31,6 @@ export default function VideoSlider() {
     setCurrentSlide(0);
     setIsPlaying(true);
 
-    // Force slick to show first slide after rtl change
     setTimeout(() => {
       sliderRef.current?.slickGoTo(0, true);
     }, 0);
@@ -54,6 +54,7 @@ export default function VideoSlider() {
     rtl: isRTL,
     beforeChange: (current: number) => {
       const player = playerRefs.current[current];
+
       if (player) {
         player.getInternalPlayer()?.pause?.();
         player.seekTo(0);
